@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Divo</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: 'Poppins', sans-serif;
+            background:#0d0d0d;
+            color:white;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        nav{
+            width:100%;
+            background:#151515;
+            padding:15px 0;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:100;
+            box-shadow:0 0 12px #000;
+        }
+
+        nav ul{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:0;
+            list-style:none;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        nav a:hover{
+            color:#6f5cff;
+        }
+
+        header{
+            text-align:center;
+            padding:120px 20px 60px;
+        }
+
+        header img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            object-fit:cover;
+            border:3px solid #ffffff70;
+            box-shadow:0 0 20px #ffffff40;
+        }
+
+        .section{
+            width:90%;
+            max-width:900px;
+            margin:40px auto;
+            background:#1a1a1a;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 0 20px #000;
+            opacity:1;
+            transform:translateY(0);
+            transition:0.7s ease;
+        }
+
+        .show{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        h2{
+            border-left:5px solid #6f5cff;
+            padding-left:10px;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+            line-height:1.8;
+        }
+
+        /* Skill bar */
+        .skill-bar{ margin-top:15px; }
+        .bar{
+            width:100%;
+            height:12px;
+            background:#333;
+            border-radius:10px;
+            overflow:hidden;
+        }
+        .bar-fill{
+            height:100%;
+            width:0;
+            background:#6f5cff;
+            transition:1.5s;
+        }
+
+        /* Animasi hover link project */
+    .project-link{
+        color:#6f5cff;
+        font-weight:600;
+        text-decoration:none;
+        font-size:20px;
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+        transition:0.3s ease;
+    }
+
+    .project-link:hover{
+        transform:translateX(8px);
+        text-shadow:0 0 8px #6f5cff;
+        letter-spacing:1px;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav>
+        <ul>
+            <li><a onclick="scrollToSection('profil')">Profil</a></li>
+            <li><a onclick="scrollToSection('sekolah')">Sekolah</a></li>
+            <li><a onclick="scrollToSection('skill')">Keahlian</a></li>
+        </ul>
+    </nav>
+
+    <!-- Tambah menu Project -->
+    <script>
+        // Tambahkan tombol Project ke navbar
+        const navList = document.querySelector('nav ul');
+        const projectItem = document.createElement('li');
+        projectItem.innerHTML = `<a onclick="scrollToSection('project')">Projek</a>`;
+        navList.appendChild(projectItem);
+    </script>
+
+    <!-- PROFIL -->
+    <header id="profil" class="section show">
+        <img src="https://via.placeholder.com/150" alt="Foto Profil">
+        <h1>PORTOFOLIO DIVO KURNIA ABADI</h1>
+    </header>
+
+    <!-- SEKOLAH -->
+    <div class="section show" id="sekolah">
+        <h2>Riwayat Sekolah</h2>
+        <ul>
+            <li>• SDN 2 BANJAR</li>
+            <li>• SMPN 1 BANJAR</li>
+            <li>• SMKN 1 BANJAR</li>
+        </ul>
+    </div>
+
+    <!-- SKILL -->
+    <div class="section show" id="skill">
+        <h2>Keahlian</h2>
+
+        <p>HTML</p>
+        <div class="skill-bar"><div class="bar"><div class="bar-fill" id="htmlBar"></div></div></div>
+        <p>80%</p>
+
+        <p>CSS</p>
+        <div class="skill-bar"><div class="bar"><div class="bar-fill" id="cssBar"></div></div></div>
+        <p>40%</p>
+
+        <p>JavaScript</p>
+        <div class="skill-bar"><div class="bar"><div class="bar-fill" id="jsBar"></div></div></div>
+        <p>10%</p>
+    </div>
+
+    <script>
+        // Animasi scroll dan muncul
+        function scrollToSection(id){
+            document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+
+            // Animasi muncul
+            setTimeout(()=>{
+                document.getElementById(id).classList.add('show');
+            }, 300);
+
+            // Animasi bar skill
+            if(id === "skill"){
+                setTimeout(()=>{
+                    document.getElementById('htmlBar').style.width = "80%";
+                    document.getElementById('cssBar').style.width = "40%";
+                    document.getElementById('jsBar').style.width = "10%";
+                }, 400);
+            }
+        }
+    </script>
+
+    <!-- PROJECT -->
+    <div class="section show" id="project">
+        <h2>Projek Web</h2>
+        <p style="font-size:18px; opacity:0.9;">Karya web estetik yang saya buat dapat diakses melalui link berikut:</p>
+        <a href="https://69141707443f0e4550a723ff--super-croquembouche-d7c0f9.netlify.app/" target="_blank" class="project-link">🔗 <span>Lihat Projek di GitHub</span></a>
+    </div>
+
+</body>
+</html>
